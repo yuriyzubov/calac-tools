@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calac-tools"
+version = "0.1.0"
+description = "Tools to measure calcium activity in fluorescence traces"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "yuriyzubov" }]
+keywords = ["calcium imaging", "fluorescence", "GCaMP", "decay"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2", "zarr>=3", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+dev = ["pytest", "ruff", "mypy", "pandas-stubs"]
+
+[project.urls]
+Repository = "https://github.com/yuriyzubov/calac-tools"
+
+[project.scripts]
+calac-half-decay = "calac.half_decay_cli:main"
+calac-half-decay-compare = "calac.half_decay_compare:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+calac = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "D", "SIM", "RUF", "PL", "NPY", "PD"]
+ignore = [
+    "PLR0913",  # functions with many settings are normal for a command-line report
+    "PLR2004",  # numbers in tests and in default settings are clear in place
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D103"]  # test names say what they test
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+packages = ["calac"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "zarr.*"]
+ignore_missing_imports = true
