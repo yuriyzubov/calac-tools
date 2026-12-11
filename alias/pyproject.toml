@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calac"
+version = "0.1.0"
+description = "Installs calac-tools: tools to measure calcium activity in fluorescence traces"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "yuriyzubov" }]
+dependencies = ["calac-tools>=0.1.0"]
+
+[project.urls]
+Repository = "https://github.com/yuriyzubov/calac-tools"
+
+[tool.setuptools]
+packages = []
+py-modules = []

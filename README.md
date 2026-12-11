@@ -65,6 +65,8 @@ calac-half-decay-compare --events a/events.csv b/events.csv --labels A B \
 
 ## Development
 
+The folder `alias/` holds the package `calac`, which only installs `calac-tools`.
+
 ```
 pytest
 ruff check src tests
@@ -73,4 +75,4 @@ mypy
 
 ## License
 
-BSD 3-Clause, see [LICENSE](LICENSE).
+BSD 3-Clause, see [LICENSE](https://github.com/yuriyzubov/calac-tools/blob/main/LICENSE).
